@@ -1,0 +1,79 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("DILUTION","FIND M1",1,"FIND V1",2,"FIND M2",3,"FIND V2",4,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 3
+:3->K
+:Goto S
+:Lbl 4
+:4->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If K=1:Then
+:If not(U):Then
+:Input "V1 (0=BACK):",B
+:If not(B):Then
+:~1->U
+:Return
+:End
+:Input "M2:",C
+:Input "V2:",D
+:End
+:C*D/B->A
+:Disp "M1 "+toString(round(A,4))
+:End
+:If K=2:Then
+:If not(U):Then
+:Input "M1 (0=BACK):",A
+:If not(A):Then
+:~1->U
+:Return
+:End
+:Input "M2:",C
+:Input "V2:",D
+:End
+:C*D/A->B
+:Disp "V1 "+toString(round(B,4))
+:End
+:If K=3:Then
+:If not(U):Then
+:Input "M1 (0=BACK):",A
+:If not(A):Then
+:~1->U
+:Return
+:End
+:Input "V1:",B
+:Input "V2:",D
+:End
+:If not(D):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:A*B/D->C
+:Disp "M2 "+toString(round(C,4))
+:End
+:If K=4:Then
+:If not(U):Then
+:Input "M1 (0=BACK):",A
+:If not(A):Then
+:~1->U
+:Return
+:End
+:Input "V1:",B
+:Input "M2:",C
+:End
+:If not(C):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:A*B/C->D
+:Disp "V2 "+toString(round(D,4))
+:End

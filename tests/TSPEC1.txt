@@ -1,0 +1,6 @@
+:prgmPTAB
+:ClrHome
+:1->J
+:"FE3+ "->Str6
+:prgmSPEC
+:Disp M,Q,Z

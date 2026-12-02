@@ -1,0 +1,7 @@
+:1->U
+:ClrHome
+:4->K
+:0.5->A
+:25->B
+:0.25->C
+:prgmDILUTE

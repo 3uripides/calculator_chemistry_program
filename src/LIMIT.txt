@@ -1,0 +1,36 @@
+:If not(U):Then
+:ClrHome
+:Input "GRAMS 1 (0=BACK):",G
+:If not(G):Then
+:~1->U
+:Return
+:End
+:Input "MOLAR MASS 1:",M
+:Input "COEF 1:",A
+:Input "GRAMS 2:",H
+:Input "MOLAR MASS 2:",J
+:Input "COEF 2:",B
+:Input "PRODUCT COEF:",P
+:Input "PROD MOLAR M (0):",C
+:End
+:If not(M*J*A*B):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:G/M->N
+:H/J->O
+:N/A->R
+:O/B->S
+:If R<=S:Then
+:1->L
+:R->Q
+:O-R*B->E
+:E*J->F
+:Else
+:2->L
+:S->Q
+:N-S*A->E
+:E*M->F
+:End
+:Disp "LIMITING "+toString(L),"PRODUCT MOL "+toString(Q*P),"EXCESS MOL "+toString(E),"EXCESS G "+toString(F)
+:If C:Disp "PRODUCT G "+toString(Q*P*C)

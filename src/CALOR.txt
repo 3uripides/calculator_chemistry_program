@@ -1,0 +1,86 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("CALOR","SOLVE Q",1,"SOLVE M",2,"SOLVE C",3,"SOLVE DT",4,"CAL CAP C",5,"METAL IN H2O",6,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 3
+:3->K
+:Goto S
+:Lbl 4
+:4->K
+:Goto S
+:Lbl 5
+:5->K
+:Goto S
+:Lbl 6
+:6->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If not(U):Then
+:If K=1:Then
+:Input "MASS G (0=BACK):",M
+:If not(M):Goto 0
+:Input "C (0=WATER):",S
+:If not(S):4.18->S
+:Input "DT C:",T
+:End
+:If K=2:Then
+:Input "Q J (0=BACK):",Q
+:If not(Q):Goto 0
+:Input "C (0=WATER):",S
+:If not(S):4.18->S
+:Input "DT C:",T
+:End
+:If K=3:Then
+:Input "Q J (0=BACK):",Q
+:If not(Q):Goto 0
+:Input "MASS G:",M
+:Input "DT C:",T
+:End
+:If K=4:Then
+:Input "Q J (-=LOST,0=BACK):",Q
+:If not(Q):Goto 0
+:Input "MASS G:",M
+:Input "C (0=WATER):",S
+:If not(S):4.18->S
+:End
+:If K=5:Then
+:Input "CAL J/C (0=BACK):",A
+:If not(A):Goto 0
+:Input "T START C:",B
+:Input "T END C:",D
+:Input "MOL (0=NONE):",E
+:End
+:If K=6:Then
+:Input "METAL MASS G (0=BACK):",M
+:If not(M):Goto 0
+:Input "METAL T C:",A
+:Input "WATER MASS G:",B
+:Input "WATER T C:",D
+:Input "FINAL T C:",E
+:End
+:End
+:If (K=2 and not(S*T)) or (K=3 and not(M*T)) or (K=4 and not(M*S)) or (K=6 and not(M*(A-E))):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:If K=1:M*S*T->Q
+:If K=2:Q/(S*T)->M
+:If K=3:Q/(M*T)->S
+:If K=4:Q/(M*S)->T
+:If K=5:A*(D-B)->Q
+:If K=6:4.18*B*(E-D)/(M*(A-E))->S
+:If K=1:Disp "Q J",Q,"Q KJ",Q/1000
+:If K=2:Disp "MASS G",M
+:If K=3:Disp "C J/G C",S
+:If K=4:Disp "DT C",T
+:If K=5:Disp "CAL GAINED KJ",Q/1000,"RXN KJ",~Q/1000
+:If K=5 and E:Disp "RXN KJ/MOL",~Q/1000/E
+:If K=6:Disp "METAL C J/G C",S

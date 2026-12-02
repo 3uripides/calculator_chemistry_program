@@ -1,0 +1,6 @@
+:1->U
+:ClrHome
+:1->K
+:55->S
+:55+125->T
+:prgmSOLNPCT

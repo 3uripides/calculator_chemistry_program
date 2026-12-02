@@ -1,0 +1,20 @@
+:prgmPTAB
+:ClrHome
+:"NACL"->Str0
+:prgmFPAR
+:Disp M
+:"HF"->Str0
+:prgmFPAR
+:Disp M
+:"CO2"->Str0
+:prgmFPAR
+:Disp M
+:"CO(NO3)2"->Str0
+:prgmFPAR
+:Disp M
+:"NH4NO3"->Str0
+:prgmFPAR
+:Disp M
+:"PBI2"->Str0
+:prgmFPAR
+:Disp M,E

@@ -1,0 +1,34 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("FIND","PERCENT",1,"ACTUAL",2,"THEORETICAL",3,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 3
+:3->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If not(U):Then
+:If K=2:Input "THEORETICAL (0=BACK):",T
+:If K!=2:Input "ACTUAL (0=BACK):",A
+:If (K=2 and not(T)) or (K!=2 and not(A)):Then
+:~1->U
+:Return
+:End
+:If K=1:Input "THEORETICAL:",T
+:If K>1:Input "PERCENT:",P
+:End
+:If (K=1 and not(T)) or (K=3 and not(P)):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:If K=1:A/T*100->P
+:If K=2:T*P/100->A
+:If K=3:A/(P/100)->T
+:Disp "ACTUAL "+toString(A),"THEORETICAL "+toString(T),"PERCENT "+toString(P)

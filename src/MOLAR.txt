@@ -1,0 +1,61 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("MOLARITY","M FROM GRAMS",1,"GRAMS FROM M",2,"VOLUME FROM M",3,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 3
+:3->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If K=1:Then
+:If not(U):Then
+:Input "GRAMS (0=BACK):",G
+:If not(G):Then
+:~1->U
+:Return
+:End
+:Input "MOLAR MASS:",P
+:Input "VOLUME ML:",V
+:Input "IONS (1 IF NONE):",I
+:End
+:If not(P*V):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:G/P->N
+:N*1000/V->C
+:Disp "MOLES "+toString(round(N,4)),"MOLARITY "+toString(round(C,4)),"ION M "+toString(round(C*I,4))
+:End
+:If K=2:Then
+:If not(U):Then
+:Input "MOLARITY (0=BACK):",C
+:If not(C):Then
+:~1->U
+:Return
+:End
+:Input "VOLUME ML:",V
+:Input "MOLAR MASS:",P
+:End
+:C*V/1000->N
+:N*P->G
+:Disp "MOLES "+toString(round(N,4)),"GRAMS "+toString(round(G,4))
+:End
+:If K=3:Then
+:If not(U):Then
+:Input "MOLARITY (0=BACK):",C
+:If not(C):Then
+:~1->U
+:Return
+:End
+:Input "MOLES:",N
+:End
+:N*1000/C->V
+:Disp "VOLUME ML "+toString(round(V,4))
+:End

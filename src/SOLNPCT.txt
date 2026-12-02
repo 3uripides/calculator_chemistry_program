@@ -1,0 +1,56 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("MASS PERCENT","FIND PERCENT",1,"FIND SOLUTE G",2,"FIND SOLUTION G",3,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 3
+:3->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If K=1:Then
+:If not(U):Then
+:Input "SOLUTE G (0=BACK):",S
+:If not(S):Then
+:~1->U
+:Return
+:End
+:Input "SOLUTION G:",T
+:End
+:If not(T):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:100*S/T->Q
+:Disp "MASS % "+toString(round(Q,4))
+:End
+:If K=2:Then
+:If not(U):Then
+:Input "PERCENT (0=BACK):",Q
+:If not(Q):Then
+:~1->U
+:Return
+:End
+:Input "SOLUTION G:",T
+:End
+:Q*T/100->S
+:Disp "SOLUTE G "+toString(round(S,4))
+:End
+:If K=3:Then
+:If not(U):Then
+:Input "PERCENT (0=BACK):",Q
+:If not(Q):Then
+:~1->U
+:Return
+:End
+:Input "SOLUTE G:",S
+:End
+:S*100/Q->T
+:Disp "SOLUTION G "+toString(round(T,4))
+:End

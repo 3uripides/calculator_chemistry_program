@@ -1,0 +1,6 @@
+:1->U
+:ClrHome
+:1->K
+:39.0->A
+:49.68->T
+:prgmYIELD

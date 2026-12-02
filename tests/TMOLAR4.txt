@@ -1,0 +1,6 @@
+:1->U
+:ClrHome
+:3->K
+:2.00->C
+:0.5->N
+:prgmMOLAR

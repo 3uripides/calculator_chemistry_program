@@ -33,7 +33,7 @@ Never guess at the program's behavior. Everything you need is below. If a reques
 | Negative number | `[(-)]` key (NOT the minus key `[-]`) |
 | Scientific notation, e.g. 4.78x10^22 | type `4.78`, `[2nd]` `[,]` (the EE key), type `22`. Shows as `4.78E22` |
 | Negative exponent, e.g. 4.5x10^-5 | `4.5` `[2nd]` `[,]` `[(-)]` `5` |
-| Letters (element symbols) | Letters are typed with `[ALPHA]` + the key printed in green above it. String prompts usually start in alpha-lock; if numbers appear instead of letters press `[ALPHA]`. Symbols are **uppercase**, up to 2 letters: `FE`, `CU`, `NA`, `H`, `C` |
+| Letters (element symbols) | Letters are typed with `[ALPHA]` + the key printed in green above it. String prompts usually start in alpha-lock; if numbers appear instead of letters press `[ALPHA]`. Symbols are up to 2 letters and ALL CAPS is fine: `CA(NO3)2`, `NACL`, `HF`, `CO2`, `FE`, `CU`, `H`, `C`. The program splits capitals into elements itself (see README "Input convention"; `CO(NO3)2` is cobalt, `CO2` is carbon dioxide) |
 | Expressions in a number prompt | Allowed. You can type `2*1.008+15.999` at a number prompt and it will be evaluated |
 | After an answer appears | The screen waits (Pause). Press `[ENTER]` to return to the main menu. To quit: from the main menu press `[2nd]` `[MODE]` (QUIT) |
 | Cancel a prompt | `[ON]` then choose Quit |

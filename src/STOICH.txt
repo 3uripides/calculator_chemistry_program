@@ -1,0 +1,42 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("GIVEN","GRAMS",1,"MOLES",2,"PARTICLES",3,"MMOL",4,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 3
+:3->K
+:Goto S
+:Lbl 4
+:4->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If not(U):Then
+:Input "AMOUNT (0=BACK):",X
+:If not(X):Then
+:~1->U
+:Return
+:End
+:If K=1:Input "MOLAR MASS:",M
+:Input "COEF GIVEN:",A
+:Input "COEF WANTED:",B
+:Input "WANT MOLAR M (0=NO):",C
+:Input "ATOMS PER UNIT:",E
+:End
+:If not(A) or (K=1 and not(M)):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:If K=1:X/M->N
+:If K=2:X->N
+:If K=3:X/6.022|E23->N
+:If K=4:X/1000->N
+:N*B/A->R
+:Disp "MOLES "+toString(R),"PARTICLES "+toString(R*6.022|E23),"ATOMS "+toString(R*E*6.022|E23)
+:If C:Disp "GRAMS "+toString(R*C),"MG "+toString(R*C*1000)

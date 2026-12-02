@@ -1,0 +1,28 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("ENUNIT","FROM J",1,"FROM KJ",2,"FROM CAL",3,"FROM KCAL",4,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 3
+:3->K
+:Goto S
+:Lbl 4
+:4->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If not(U):Then
+:Input "VALUE (0=BACK):",V
+:If not(V):Goto 0
+:End
+:If K=1:V->J
+:If K=2:V*1000->J
+:If K=3:V*4.184->J
+:If K=4:V*4184->J
+:Disp "J",J,"KJ",J/1000,"CAL",J/4.184,"KCAL",J/4184

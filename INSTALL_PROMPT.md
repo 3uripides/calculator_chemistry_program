@@ -75,6 +75,7 @@ If it all works, say: "Installed. Next, paste TEACHER_PROMPT.md into your LLM to
 | Detected but transfer fails | Calculator busy, low battery | Go to the home screen with `[2nd][MODE]` (QUIT). Charge it. Retry. |
 | Wrong-calculator error | Non-CE model | These files only work on the TI-84 Plus CE family. |
 | Some programs missing from `[PRGM]` | Not all files were sent | Compare against the 22-name list and send the missing ones. |
+| `BAD FORMULA` or `BAD ION` | A typo, an unknown symbol, or unbalanced parentheses | Check the formula for typos (letter O vs digit 0, missing `)`). All caps is fine, e.g. `CA(NO3)2`. See README "Input convention" for how capitals are split into elements. |
 | `ERR:UNDEFINED` or a "program not found" style error when choosing a menu option | A helper file is missing or misnamed | Check the exact uppercase names on the calculator. `ELEM`, `PTAB`, `GETM`, `SPEC`, `CFG` are helpers called by other programs and are easy to miss. Resend. |
 | `ERR:SYNTAX` as soon as a program runs | Corrupted file (e.g. opened in a text editor and re-saved) | Re-download the `.8xp` files without opening them. Delete the program on the calculator (`[2nd][+]` MEM, 2:Mem Mgmt/Del, Prgm) and resend. |
 | Asterisk `*` next to a program, or archive-related errors | Sent to Archive | Unarchive: `[2nd][+]`, 2:Mem Mgmt/Del, Prgm, highlight it, `[ENTER]` to toggle the `*` off. Or resend to RAM. |

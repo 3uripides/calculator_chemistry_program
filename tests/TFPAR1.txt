@@ -1,0 +1,6 @@
+:prgmPTAB
+:1->U
+:ClrHome
+:7->K
+:"CA(NO3)2"->Str0
+:prgmIONS

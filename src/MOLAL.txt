@@ -1,0 +1,66 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("MOLALITY","FIND MOLALITY",1,"FIND GRAMS SOLUTE",2,"FIND SOLVENT G",3,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 3
+:3->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If K=1:Then
+:If not(U):Then
+:Input "SOLUTE G (0=BACK):",G
+:If not(G):Then
+:~1->U
+:Return
+:End
+:Input "MOLAR MASS:",P
+:Input "SOLVENT G:",W
+:End
+:If not(P*W):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:G/P->N
+:N*1000/W->R
+:Disp "MOLES "+toString(round(N,4)),"MOLALITY "+toString(round(R,4))
+:End
+:If K=2:Then
+:If not(U):Then
+:Input "MOLALITY (0=BACK):",R
+:If not(R):Then
+:~1->U
+:Return
+:End
+:Input "MOLAR MASS:",P
+:Input "SOLVENT G:",W
+:End
+:R*W/1000->N
+:N*P->G
+:Disp "MOLES "+toString(round(N,4)),"SOLUTE G "+toString(round(G,4))
+:End
+:If K=3:Then
+:If not(U):Then
+:Input "SOLUTE G (0=BACK):",G
+:If not(G):Then
+:~1->U
+:Return
+:End
+:Input "MOLAR MASS:",P
+:Input "MOLALITY:",R
+:End
+:If not(P*R):Then
+:Disp "DIV BY 0"
+:Return
+:End
+:G/P->N
+:N*1000/R->W
+:Disp "MOLES "+toString(round(N,4)),"SOLVENT G "+toString(round(W,4))
+:End

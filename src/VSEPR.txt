@@ -1,0 +1,67 @@
+:If not(U):ClrHome
+:If U:Goto S
+:Menu("VSEPR","SHAPE ONLY",1,"SHAPE+POLARITY",2,"BACK",0)
+:Lbl 1
+:1->K
+:Goto S
+:Lbl 2
+:2->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If not(U):Then
+:ClrHome
+:Disp "MULTIPLE BOND = 1 GROUP"
+:Input "BONDED (0=BACK):",A
+:If not(A):Then
+:~1->U
+:Return
+:End
+:Input "LONE PAIRS:",B
+:If K=2:Input "OUTER SAME 1/0:",D
+:End
+:A+B->C
+:If A=1:Then
+:ClrHome
+:Disp "DIATOMIC: LINEAR"
+:Return
+:End
+:If A<1 or C>6:Then
+:ClrHome
+:If A<1:Disp "NEED 1+ BONDED"
+:If C>6:Disp "NEED 2-6 GROUPS"
+:Return
+:End
+:"?"->Str1
+:"?"->Str2
+:If C=2:"LINEAR"->Str1
+:If C=3:"TRIG PLANAR"->Str1
+:If C=4:"TETRAHEDRAL"->Str1
+:If C=5:"TRIG BIPYRAMID"->Str1
+:If C=6:"OCTAHEDRAL"->Str1
+:If C=2:"LINEAR 180"->Str2
+:If C=3 and B=0:"TRIG PLANAR 120"->Str2
+:If C=3 and B=1:"BENT <120"->Str2
+:If C=4 and B=0:"TETRAHEDRAL 109.5"->Str2
+:If C=4 and B=1:"TRIG PYRAMIDAL <109.5"->Str2
+:If C=4 and B=2:"BENT <109.5"->Str2
+:If C=5 and B=0:"TRIG BIPYRAMID 90/120"->Str2
+:If C=5 and B=1:"SEESAW <90/<120"->Str2
+:If C=5 and B=2:"T-SHAPED <90"->Str2
+:If C=5 and B=3:"LINEAR 180"->Str2
+:If C=6 and B=0:"OCTAHEDRAL 90"->Str2
+:If C=6 and B=1:"SQ PYRAMIDAL <90"->Str2
+:If C=6 and B=2:"SQ PLANAR 90"->Str2
+:If C=6 and B=3:"T-SHAPED 90"->Str2
+:If C=6 and B=4:"LINEAR 180"->Str2
+:(D and (B=0 or (B=3 and C=5) or (B=2 and C=6) or (B=4 and C=6)))->T
+:ClrHome
+:Disp "GROUPS "+toString(C),"EG: "+Str1,"MG: "+Str2
+:If B=0:Disp "EG=MG: YES"
+:If B:Disp "EG=MG: NO"
+:If K=2:Then
+:If T:Disp "NONPOLAR"
+:If not(T):Disp "POLAR"
+:End

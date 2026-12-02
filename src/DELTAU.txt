@@ -1,0 +1,39 @@
+:If not(U):ClrHome
+:If U or K:Goto S
+:Menu("DELTAU","Q IN W ON",1,"Q IN W BY",2,"Q OUT W ON",3,"Q OUT W BY",4,"BACK",0)
+:Lbl 1
+:1->P
+:1->R
+:1->K
+:Goto S
+:Lbl 2
+:1->P
+:~1->R
+:2->K
+:Goto S
+:Lbl 3
+:~1->P
+:1->R
+:3->K
+:Goto S
+:Lbl 4
+:~1->P
+:~1->R
+:4->K
+:Goto S
+:Lbl 0
+:~1->U
+:Return
+:Lbl S
+:If not(U):Then
+:ClrHome
+:Disp "Q IN=HEAT ABSORBED","W ON=WORK DONE ON"
+:Input "HEAT MAG J:",A
+:Input "WORK MAG J:",B
+:A*P->Q
+:B*R->W
+:End
+:Q+W->D
+:Disp "DELTA U J",D,"DELTA U KJ",D/1000
+:If D>0:Disp "SYSTEM GAINS ENERGY"
+:If D<0:Disp "SYSTEM LOSES ENERGY"
